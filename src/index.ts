@@ -29,7 +29,7 @@ app.message('vyonnie', async ({ message, say }) => {
 app.command('/run', async ({ command, ack, respond }) => {
     await ack();
         
-    await respond(`<@${message.user}> i am actually running!!!`)
+    await respond(`<@${command.user}> i am actually running!!!`)
     
 });
 
