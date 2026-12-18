@@ -26,15 +26,11 @@ app.message('vyonnie', async ({ message, say }) => {
     }
 });
 
-app.command('vyonnie', async ({ message, say }) => {
-    if (
-    message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
-    message.subtype === 'file_share' ||
-    message.subtype === 'thread_broadcast'
-    ) {
-        await say(`<@${message.user}> i can say ur name too`)
-    }
+app.command('/run', async ({ command, ack, respond }) => {
+    await ack();
+        
+    await respond(`<@${message.user}> i am actually running!!!`)
+    
 });
 
     await app.start(process.env.PORT || 3000);
